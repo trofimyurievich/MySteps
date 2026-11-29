@@ -1,0 +1,3 @@
+{$MYSTEPS_DOMAIN} {
+    reverse_proxy mysteps:4175
+}

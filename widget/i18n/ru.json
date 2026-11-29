@@ -1,0 +1,10 @@
+{
+  "widget": {
+    "name": "MySteps",
+    "short_description": "Пошаговая работа со сделкой",
+    "description": "MySteps от BeQuick. Задачи, обязательные поля и переходы по сценариям в карточке сделки."
+  },
+  "settings": {
+    "service_url": "HTTPS-адрес сервера MySteps"
+  }
+}

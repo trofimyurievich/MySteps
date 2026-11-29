@@ -1,0 +1,12 @@
+.state/
+.env
+bindings.local.json
+release/
+node_modules/
+evidence/
+.qa/
+data/
+*.sqlite*
+*.tmp
+.env.*
+!.env.example

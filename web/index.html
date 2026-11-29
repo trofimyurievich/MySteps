@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MySteps · Работа по сценарию</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body class="ms-page">
+    <header class="ms-bar">
+      <div class="ms-brand">
+        <img src="/mark.svg" alt="" width="35" height="35" /><strong>MySteps</strong><span>BeQuick</span>
+      </div>
+      <div class="ms-crumb">Рабочее место <i>/</i> <b id="crumb">Сделка</b></div>
+      <button id="theme" class="ms-icon" aria-label="Сменить тему" title="Сменить тему">◐</button>
+    </header>
+    <div class="ms-shell">
+      <nav class="ms-rail" aria-label="Рабочее место">
+        <button id="card-tab" class="ms-nav" aria-label="Сделка" aria-pressed="true" title="Сделка">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M3 9h18m-14 4h5m-5 3h8" />
+          </svg>
+        </button>
+        <button
+          id="schema-tab"
+          class="ms-nav"
+          aria-label="Схема процесса"
+          aria-pressed="false"
+          title="Схема процесса"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="9" y="3" width="6" height="5" rx="1" />
+            <rect x="2" y="16" width="7" height="5" rx="1" />
+            <rect x="15" y="16" width="7" height="5" rx="1" />
+            <path d="M12 8v4m-7 4v-4h14v4" />
+          </svg>
+        </button>
+      </nav>
+      <aside class="ms-sidebar">
+        <h1>Процессы</h1>
+        <label class="ms-search"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6" />
+            <path d="m15 15 5 5" /></svg
+          ><input id="filter" type="search" placeholder="Найти процесс" aria-label="Найти процесс"
+        /></label>
+        <div class="ms-tabs">
+          <button id="active-filter" aria-pressed="true">Сценарии</button
+          ><button id="all-filter" aria-pressed="false">Весь каталог</button>
+        </div>
+        <div id="process-list" class="ms-process-list"></div>
+        <label class="ms-mobile-picker">Процесс<select id="process"></select></label>
+      </aside>
+      <main class="ms-main">
+        <header class="ms-section-head">
+          <div>
+            <small>Локальный стенд</small>
+            <h2 id="pane-title">Работа по сценарию</h2>
+          </div>
+          <button id="new" class="ms-primary">Открыть учебную сделку</button>
+        </header>
+        <div class="ms-stage" id="card-pane">
+          <div class="ms-center">
+            <div id="card" aria-live="polite"></div>
+            <details id="journal" hidden>
+              <summary>Журнал действий</summary>
+              <ol id="effects"></ol>
+            </details>
+          </div>
+        </div>
+        <section id="schema-pane" class="ms-stage" hidden>
+          <div class="ms-center ms-panel">
+            <h2>Схема процесса</h2>
+            <p id="summary"></p>
+            <label class="ms-label">Блок<select id="node"></select></label>
+            <div id="branches"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

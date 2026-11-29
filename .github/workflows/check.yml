@@ -1,0 +1,30 @@
+name: Проверка релиза
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - run: node tools/package.mjs
+      - run: python3 tools/check-package.py
+      - name: Проверка конфигурации Compose
+        run: |
+          sh -n deploy/mysteps.sh
+          node tools/setup.mjs prepare
+          MYSTEPS_DOMAIN=steps.example.org docker compose config --quiet
+          docker run --rm -e MYSTEPS_DOMAIN=steps.example.org -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Сборка и проверка контейнера
+        run: |
+          docker build -t mysteps-check .
+          docker run --name mysteps-check -d -e MYSTEPS_STATE=/data mysteps-check
+          for i in $(seq 1 20); do
+            if docker exec mysteps-check node -e "fetch('http://127.0.0.1:4175/healthz').then(async r=>process.exit(r.ok && (await r.json()).version==='1.0.0'?0:1)).catch(()=>process.exit(1))"; then exit 0; fi
+            sleep 1
+          done
+          exit 1

@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!server.mjs
+!bindings.example.json
+!.env.example
+!package.json
+!lib/
+!lib/**
+!workflows/
+!workflows/**
+!web/
+!web/**
+!tools/
+!tools/setup.mjs
+!tools/recover.mjs
